@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Logs
+*.log
+
+# Python client
+python-client/generated/
+python-client/.venv/
+__pycache__/

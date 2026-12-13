@@ -1,0 +1,30 @@
+# Run:  cp deploy/.env.example deploy/.env  (then edit), then from deploy/:
+#   docker compose up --build                       # H2 in memory, gRPC on 9090
+#   docker compose --profile postgres up --build    # adds PostgreSQL 16
+services:
+  product-service:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "9090:9090"
+      - "8080:8080"
+    environment:
+      PRODUCT_JWT_SECRET: ${PRODUCT_JWT_SECRET:?set PRODUCT_JWT_SECRET in deploy/.env}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      # Inside the compose network the database host is "postgres", not localhost.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/products
+      POSTGRES_USER: products
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: products
+      POSTGRES_USER: products
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U products -d products"]
+      interval: 5s
+      retries: 10

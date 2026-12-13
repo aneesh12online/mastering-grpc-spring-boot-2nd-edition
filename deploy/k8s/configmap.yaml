@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-service-config
+  labels:
+    app: product-service
+data:
+  # Leave empty for the in-memory H2 demo; set to "postgres" with a database.
+  SPRING_PROFILES_ACTIVE: ""
+  SPRING_THREADS_VIRTUAL_ENABLED: "true"
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.2"
+  OTLP_TRACES_URL: "http://otel-collector.observability.svc.cluster.local:4318/v1/traces"

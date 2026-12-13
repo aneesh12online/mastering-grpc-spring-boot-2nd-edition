@@ -1,0 +1,4 @@
+grpcio>=1.70
+grpcio-tools>=1.70
+grpcio-status>=1.70
+googleapis-common-protos>=1.66

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package product.v1;
+
+option java_multiple_files = true;
+option java_package = "com.aneesh.grpc.product.v1";
+
+// A customer review attached to a product.
+message Review {
+  int64 id = 1;
+  int64 product_id = 2;
+  int32 rating = 3;  // 1 to 5
+  string comment = 4;
+}
